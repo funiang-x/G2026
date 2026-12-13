@@ -1,2 +1,0 @@
-config load C:/Users/funiang/Desktop/Project/projects/G2026/firmware/G2026.ioc
-exit

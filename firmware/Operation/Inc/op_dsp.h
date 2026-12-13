@@ -48,7 +48,7 @@ float op_dsp_fs_hz(void);
  *   属于"只有 MCU 才跑到"的代码 —— 结果它错了（写成连续存放 ⇒ 偶数样本当实部、
  *   奇数样本当虚部），而 host 走朴素 DFT 替身，**全绿也照旧错**。
  *   抽出来放进 Operation 层后，它就能被 PC 单测直接验证（见 S15）。
- *   **本工程"方便 AI 开发"的核心手法：把 MCU 独有的步骤尽量搬进 Operation，
+ *   **本工程提高可测性的核心手法：把 MCU 独有的步骤尽量搬进 Operation，
  *   让 PC 单测覆盖它；MCU 侧只留真正无法搬走的那一下（arm_cfft_f32 调用）。**
  *
  * ⚠️ `cfft_buf` 必须能放 **2n** 个 float（CFFT 的官方约定 "size 2*fftLen"）。 */

@@ -5,7 +5,7 @@
 ----------------
 骨架（`AGENTS.md`）为了省行数，用**短引用** `docs/01` 而不是
 `docs/01_工程分层架构.md`。`docs/01` **不是合法路径** —— 肉眼看不出对错。
-而死链是**无声的**：没有报错、不影响构建，直到某次 AI 按错的路子干了活。
+而死链是**无声的**：没有报错、不影响构建，直到某次按文档写的路子干活才发现它指向空。
 
 两类检查
 --------
@@ -51,6 +51,13 @@ import argparse
 import re
 import sys
 from pathlib import Path
+
+# Windows 控制台默认 GBK：打印 ⚠️ 等符号会 UnicodeEncodeError 中断脚本 ——
+# 结论已经算出来了，但 Traceback 会让人误以为检查器本身坏了。统一转 UTF-8。
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 ROOT = Path(__file__).resolve().parent.parent
 

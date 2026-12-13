@@ -28,6 +28,13 @@ compile_commands.json
 rtt_ch*.log
 rtt_verify.log
 
+# ---- 工具链的日志输出（含本机绝对路径，衍生物、不进版本库）----
+Tools/cubemx_*.txt
+
+# ---- 历史快照：本地保留，不随仓库公开（只留目录说明）----
+docs/archive/*.md
+!docs/archive/README.md
+
 # ---- AI 助手的记忆与备份：不属于工程代码 ----
 .workbuddy/
 .workbuddy-ai/

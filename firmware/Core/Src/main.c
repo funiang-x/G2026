@@ -230,7 +230,7 @@ void Error_Handler(void)
    *    TF 卡是可选外设，不该绑架启动。
    *
    * ⇒ 改成 app_init_failed()：打一行 ERROR 日志后**返回**，让 main() 继续。
-   *   （它故意不打 [AI_FAIL] 标记 —— 那是 fw.py verify 的失败判据，
+   *   （它故意不打 [BOOT_FAIL] 标记 —— 那是 fw.py verify 的失败判据，
    *     打了会把"其实跑起来了"误判成失败。） */
   app_init_failed("Error_Handler: HAL 初始化未成功（外设？时钟？HSE 起振？）");
   /* USER CODE END Error_Handler_Debug */

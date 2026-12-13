@@ -35,7 +35,7 @@ static const bsp_gpio_t s_led = {(bsp_gpio_port_t)BOARD_LED_PORT, BOARD_LED_PIN}
  *    所以这里不再有按键句柄与按键自检。要按键就得先把模拟输入挪到别的脚。 */
 
 static int      s_led_on = 0;        /* 当前已写入的电平，用于"变了才写" */
-static int      s_boot_reported = 0; /* [AI_READY] 只打一次 */
+static int      s_boot_reported = 0; /* [BOOT_OK] 只打一次 */
 static int      s_stack_reported = 0; /* 任务栈余量只报一次 */
 static uint32_t s_last_hb_ms = 0;
 
@@ -416,7 +416,7 @@ void app_init_failed(const char* reason) {
      *    调到。那种情况让整块板子停摆是不合理的 —— 用不上那个外设的人
      *    不该被它绑架。
      *
-     * ⚠️ 也**不能**打 `[AI_FAIL]`：那是 `fw.py verify` 的失败判据，
+     * ⚠️ 也**不能**打 `[BOOT_FAIL]`：那是 `fw.py verify` 的失败判据，
      *    打了会把"其实跑起来了"误判成失败。 */
     bsp_log_init(); /* 幂等：RTT 后端只需内存，不依赖时钟与中断 */
     bsp_log_printf_nolock(LOG_LVL_ERROR, "[E] %s",

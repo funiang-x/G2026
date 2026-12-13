@@ -42,8 +42,8 @@
 
 退出码约定（供自动化判断）
 ----
-    0  成功（verify 下 = 检测到 [AI_READY]）
-    1  固件主动报了 [AI_FAIL]
+    0  成功（verify 下 = 检测到 [BOOT_OK]）
+    1  固件主动报了 [BOOT_FAIL]
     2  超时：两个标记都没看到（⚠️ 不等于"固件有问题" —— 也可能是探针没插）
     3  编译失败
     4  烧录失败
@@ -96,8 +96,8 @@ FORMAT_GLOBS = ("Common/**/*.[ch]", "Device/**/*.[ch]", "Task/**/*.[ch]",
 # ⚠️ 这两个标记是**跨文件契约**：定义在 Core/Inc/board_config.h，
 #    消费方是这里、.vscode/tasks.json 与 AGENTS.md。改一处必须改全部，
 #    否则自动化会静默失效（docs/11 §5）。
-BOOT_OK_MARKER = "[AI_READY]"
-BOOT_FAIL_MARKER = "[AI_FAIL]"
+BOOT_OK_MARKER = "[BOOT_OK]"
+BOOT_FAIL_MARKER = "[BOOT_FAIL]"
 
 
 def log(msg: str) -> None:
@@ -709,8 +709,8 @@ def cmd_verify(args) -> int:
 
     | 退出码 | 含义 |
     |---|---|
-    | 0 | 看到 [AI_READY] ⇒ 固件真的跑起来了 |
-    | 1 | 看到 [AI_FAIL] ⇒ 固件主动报错 |
+    | 0 | 看到 [BOOT_OK] ⇒ 固件真的跑起来了 |
+    | 1 | 看到 [BOOT_FAIL] ⇒ 固件主动报错 |
     | 2 | 超时，两个标记都没看到 ⇒ **探针/接线/固件卡死，原因未知** |
 
     ⚠️ **退出码 2 不等于"固件有问题"** —— 也可能是探针没插、串口被别的工具占着。

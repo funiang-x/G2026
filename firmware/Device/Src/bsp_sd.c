@@ -12,7 +12,7 @@
  * ⚠️ **已知缺陷（2026-09-23 记录，未修）**：
  *    `MX_SDIO_SD_Init()`（在 main.c 里上电就调）中 `HAL_SD_Init()` 失败时会走
  *    `Error_Handler()` → **停机**。
- *    ⇒ **上电时没插 TF 卡，整块板子就不启动了**（只打一行 [AI_FAIL] 然后停）。
+ *    ⇒ **上电时没插 TF 卡，整块板子就不启动了**（只打一行 [BOOT_FAIL] 然后停）。
  *    对"模板工程"这是硬伤：插不插卡不该决定板子能不能跑。
  *
  *    修法：把 SDIO 从 `.ioc` 的 `ProjectManager.functionlistsort` 里去掉

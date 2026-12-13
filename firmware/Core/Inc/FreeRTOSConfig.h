@@ -176,7 +176,7 @@ standard names. */
  * ⚠️ 若将来 CubeMX 的 GUI 里也能设这两项了，**只留一处** —— 两处都定义会触发
  *    "宏重定义"告警，而本工程要求零告警。
  *
- * 为什么值得开（本工程是 AI 参与开发的，故障必须**响亮**）：
+ * 为什么值得开（本工程要求故障必须**响亮**，不能静默）：
  *   · configCHECK_FOR_STACK_OVERFLOW=2 —— 任务栈溢出是最难查的一类故障
  *     （现象是"随机跑飞"）。开 2 会在每次任务切换时检查栈尾的两个哨兵字，
  *     溢出立刻调 vApplicationStackOverflowHook（见 Device/Src/bsp_fault.c）。

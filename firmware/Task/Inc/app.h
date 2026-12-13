@@ -57,12 +57,12 @@ void app_adc_selftest(void);
  *   **完全无声**，而且它会被**所有** HAL 初始化失败调到（其中曾包括
  *   `MX_SDIO_SD_Init()`：没插 TF 卡时 `HAL_SD_Init()` 必然失败，而 TF 卡是
  *   可选外设，不该让整块板子起不来 —— 那次的调用栈是
- *   `main → MX_SDIO_SD_Init → Error_Handler → 停机`，只留一行 [AI_FAIL]）。
+ *   `main → MX_SDIO_SD_Init → Error_Handler → 停机`，只留一行 [BOOT_FAIL]）。
  *
  * ⇒ `Error_Handler` 改调本函数：打一行 ERROR 日志，然后**返回**，
  *   让 `main()` 继续走（`app_init()` 照常执行，板子照常跑）。
  *
- * ⚠️ 本函数**故意不打 `[AI_FAIL]` 标记** —— 那是 `fw.py verify` 的"失败"判据，
+ * ⚠️ 本函数**故意不打 `[BOOT_FAIL]` 标记** —— 那是 `fw.py verify` 的"失败"判据，
  *    打出来会把"其实跑起来了"误判成失败。 */
 void app_init_failed(const char *reason);
 

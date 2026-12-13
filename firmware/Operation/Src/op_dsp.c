@@ -88,7 +88,7 @@ int op_dsp_run(const uint16_t *raw, uint32_t n, float *xw_out, float *fft_buf,
     /* ② 装配 CFFT 输入（实序列 → 交织复数 + 虚部清零）。
      * ★ 抽成 `op_dsp_pack_real_to_cfft()` 而不是内联 —— 这样它就能进 PC 单测。
      *   原先内联时，它属于"只有 MCU 跑到"的代码，写错了 PC 也全绿（见 docs/01 §5.1
-     *   修正③）。**本工程方便 AI 开发的核心手法：把 MCU 独有的步骤搬进 Operation。** */
+     *   修正③）。**本工程提高可测性的核心手法：把 MCU 独有的步骤搬进 Operation。** */
     op_dsp_pack_real_to_cfft(xw_out, fft_buf, n);
 
     /* ③ FFT：实序列走复数 CFFT（虚部已由上面装配成 0，见 op_dsp.h 的选型说明）。

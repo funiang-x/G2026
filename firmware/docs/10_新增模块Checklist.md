@@ -212,7 +212,7 @@ python Tools/fw.py sizecheck               # 5. 体积不超线
 
 ```bash
 python Tools/fw.py flash                   # 6. 烧录
-python Tools/fw.py verify --duration 8     # 7. 闭环：看到 [AI_READY] ⇒ 退出码 0
+python Tools/fw.py verify --duration 8     # 7. 闭环：看到 [BOOT_OK] ⇒ 退出码 0
 ```
 
 三态标注（`AGENTS.md` §交付口径）：**已验证**（写出跑了哪条命令、结果如何）/
