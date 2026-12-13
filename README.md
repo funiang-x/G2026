@@ -47,22 +47,6 @@
 
 进门先读：[`firmware/README.md`](firmware/README.md)（分层与构建）→ [`hardware/sch/`](hardware/sch/)（模拟前端与接口原理图）。
 
-## 快速开始（固件）
-
-```bash
-python firmware/Tools/fw.py env      # 工具链 / 探针 / 器件体检
-python firmware/Tools/fw.py build    # 编译（--clean-first 为零告警口径）
-python firmware/Tools/fw.py flash    # J-Link SWD 烧录
-python firmware/Tools/fw.py rtt      # RTT 日志
-python firmware/Tools/fw.py verify   # 门禁 + 烧录 + 抓标记，退出码即结论
-```
-
-不接板也能验证业务逻辑：
-
-```bash
-python firmware/Tools/fw.py test     # Operation 层 PC 侧单测
-```
-
 ## 测试记录与文档说明
 
 - **上板测试单**：[`test-record/G2026-上板测试单-20261016-v6.xlsx`](test-record/G2026-上板测试单-20261016-v6.xlsx)
